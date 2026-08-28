@@ -1,0 +1,35 @@
+{
+  "SchemaVersion": 1,
+  "ProfileName": "StandardBuild",
+  "Description": "Windows 11 standard build applications.",
+  "WinGetPackages": [
+    {
+      "Id": "Google.Chrome",
+      "Name": "Google Chrome",
+      "Required": true
+    },
+    {
+      "Id": "Adobe.Acrobat.Reader.64-bit",
+      "Name": "Adobe Acrobat Reader",
+      "Required": true
+    },
+    {
+      "Id": "7zip.7zip",
+      "Name": "7-Zip",
+      "Required": true
+    }
+  ],
+  "Office": {
+    "Enabled": true,
+    "ProductId": "O365BusinessRetail",
+    "Channel": "Current",
+    "Architecture": "64",
+    "SourcePath": ""
+  },
+  "Browser": {
+    "ChromePdfViewer": "Enabled"
+  },
+  "ExcludedSoftware": [
+    "McAfee"
+  ]
+}

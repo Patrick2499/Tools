@@ -4,7 +4,7 @@
 [CmdletBinding()]
 param(
     [Parameter()]
-    [ValidateSet('NetworkDiagnostics', 'ActiveDirectoryHealth', 'SecureChannel', 'DnsDiagnostics', 'WindowsUpdates', 'ServiceHealth', 'LocalAdminAudit', 'CertificateDiagnostics', 'PortConnectivity', 'SupportBundle', 'ApplicationMaintenance', 'WorkstationOptimization')]
+    [ValidateSet('NetworkDiagnostics', 'ActiveDirectoryHealth', 'SecureChannel', 'DnsDiagnostics', 'WindowsUpdates', 'ServiceHealth', 'LocalAdminAudit', 'CertificateDiagnostics', 'PortConnectivity', 'SupportBundle', 'ApplicationMaintenance', 'WorkstationOptimization', 'StandardBuildApplications', 'Windows11StandardWim')]
     [string] $ToolName,
 
     [Parameter()]
@@ -31,6 +31,8 @@ $tools = [ordered]@{
     SupportBundle = 'Support-Tools\Support-Bundle\New-WindowsSupportBundle.ps1'
     ApplicationMaintenance = 'Support-Tools\Application-Maintenance\Manage-WindowsApplications.ps1'
     WorkstationOptimization = 'Support-Tools\Corporate-Workstation-Optimization\Optimize-CorporateWorkstation.ps1'
+    StandardBuildApplications = 'Deployment\Install-StandardBuildApplications.ps1'
+    Windows11StandardWim = 'Deployment\New-Windows11StandardWim.ps1'
 }
 
 if ($List -or -not $ToolName) {

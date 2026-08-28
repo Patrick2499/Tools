@@ -91,6 +91,18 @@ Use [Start-AdminToolkit.ps1](Start-AdminToolkit.ps1) to list and launch reviewed
 
 The application catalog is [ApplicationCatalog.json](config/ApplicationCatalog.json). Corporate optimization profiles are [OptimizationProfiles.json](config/OptimizationProfiles.json). Review configuration changes in version control before applying them to workstations.
 
+## Standard Windows 11 build
+
+The Standard Build profile is defined in [StandardBuildApplications.json](config/StandardBuildApplications.json). It installs Chrome, Adobe Acrobat Reader, 7-Zip, and Office 365 Business. Chrome's built-in PDF viewer is retained and McAfee is excluded from the package list.
+
+Run the online silent installer from an elevated Windows PowerShell 5.1 session:
+
+```powershell
+.\Start-AdminToolkit.ps1 -ToolName StandardBuildApplications -Arguments '-OfficeSourcePath', 'C:\Build\Office'
+```
+
+For Windows installation media, [New-Windows11StandardWim.ps1](.github/agents/references/Deployment/New-Windows11StandardWim.ps1) stages the installer into a WIM and runs it through `SetupComplete.cmd` during first boot. Review the payload and test in a VM before using `-Commit`.
+
 ## Logging and error handling
 
 Toolkit scripts create timestamped logs under `C:\SupportReports` by default. The launcher writes its run log under the repository `Logs` directory. Major failures are recorded with UTC time, computer name, script name, severity, and exception text before being rethrown. Error-level entries also attempt to write to the Windows Application event log under the `AdminToolkit` source; file logging remains the fallback when event-log registration is unavailable.
