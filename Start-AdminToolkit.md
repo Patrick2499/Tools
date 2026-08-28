@@ -1,0 +1,43 @@
+# Start-AdminToolkit.ps1
+
+## Purpose
+
+Provide one discoverable entry point for the reviewed local administration tools. The launcher does not download or execute remote code. Each selected tool keeps its own parameters, elevation behavior, confirmations, and safety controls.
+
+## List tools
+
+```powershell
+.\Start-AdminToolkit.ps1 -List
+```
+
+Running without a tool name also lists the available tools.
+
+## Launch a tool
+
+Pass the selected tool's arguments through `-Arguments`:
+
+```powershell
+.\Start-AdminToolkit.ps1 `
+    -ToolName NetworkDiagnostics `
+    -Arguments '-ComputerName', 'PC1', 'PC2'
+```
+
+```powershell
+.\Start-AdminToolkit.ps1 `
+    -ToolName ApplicationMaintenance `
+    -Arguments '-InstallEssential'
+```
+
+```powershell
+.\Start-AdminToolkit.ps1 `
+    -ToolName WorkstationOptimization `
+    -Arguments '-Apply', '-ConfigureBrowsers', '-ApplyCorporateProfile'
+```
+
+Review the selected tool's Markdown guide before passing mutating switches such as `-Apply`, `-Repair`, `-UpgradeAll`, or `-ConfirmRestore`.
+
+## Notes
+
+- The launcher uses repository-relative paths and requires the repository layout to remain intact.
+- Child scripts perform administrator elevation when required.
+- This is a local reviewed launcher, not a replacement for change control or testing in the `BCS.local` lab.

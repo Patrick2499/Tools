@@ -1,0 +1,27 @@
+{
+  "SchemaVersion": 1,
+  "ProfileVersion": "1.0.0",
+  "Profiles": [
+    {
+      "Name": "CorporateStandard",
+      "Description": "Audit-first workstation configuration for normal corporate users.",
+      "ApplyCorporateProfile": false,
+      "ConfigureBrowsers": false,
+      "DisableServices": []
+    },
+    {
+      "Name": "CorporateNoFaxNoXbox",
+      "Description": "Corporate workstation profile that disables optional Fax and Xbox services.",
+      "ApplyCorporateProfile": true,
+      "ConfigureBrowsers": true,
+      "DisableServices": ["Fax", "XblAuthManager", "XblGameSave", "XboxGipSvc", "XboxNetApiSvc"]
+    },
+    {
+      "Name": "HelpdeskDiagnostic",
+      "Description": "Read-only support posture for troubleshooting and evidence collection.",
+      "ApplyCorporateProfile": false,
+      "ConfigureBrowsers": false,
+      "DisableServices": []
+    }
+  ]
+}

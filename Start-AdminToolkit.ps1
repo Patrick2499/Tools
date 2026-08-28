@@ -1,0 +1,58 @@
+#requires -Version 5.1
+# See Start-AdminToolkit.md for purpose and usage examples.
+
+[CmdletBinding()]
+param(
+    [Parameter()]
+    [ValidateSet('NetworkDiagnostics', 'ActiveDirectoryHealth', 'SecureChannel', 'DnsDiagnostics', 'WindowsUpdates', 'ServiceHealth', 'LocalAdminAudit', 'CertificateDiagnostics', 'PortConnectivity', 'SupportBundle', 'ApplicationMaintenance', 'WorkstationOptimization')]
+    [string] $ToolName,
+
+    [Parameter()]
+    [string[]] $Arguments,
+
+    [Parameter()]
+    [switch] $List
+)
+
+Set-StrictMode -Version 2.0
+$ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot '.github\agents\references\Toolkit-Logging.ps1')
+
+$tools = [ordered]@{
+    NetworkDiagnostics = 'Support-Tools\Network-Diagnostics\Test-NetworkDiagnostics.ps1'
+    ActiveDirectoryHealth = 'Support-Tools\Active-Directory-Health\Test-ActiveDirectoryHealth.ps1'
+    SecureChannel = 'Support-Tools\Secure-Channel\Repair-ComputerSecureChannel.ps1'
+    DnsDiagnostics = 'Support-Tools\DNS-Diagnostics\Test-DnsConfiguration.ps1'
+    WindowsUpdates = 'Support-Tools\Windows-Updates\Get-WindowsUpdateStatus.ps1'
+    ServiceHealth = 'Support-Tools\Service-Health\Test-RequiredServices.ps1'
+    LocalAdminAudit = 'Support-Tools\Local-Admin-Audit\Get-LocalAdministratorAudit.ps1'
+    CertificateDiagnostics = 'Support-Tools\Certificate-Diagnostics\Get-CertificateDiagnostics.ps1'
+    PortConnectivity = 'Support-Tools\Port-Connectivity\Test-NetworkPorts.ps1'
+    SupportBundle = 'Support-Tools\Support-Bundle\New-WindowsSupportBundle.ps1'
+    ApplicationMaintenance = 'Support-Tools\Application-Maintenance\Manage-WindowsApplications.ps1'
+    WorkstationOptimization = 'Support-Tools\Corporate-Workstation-Optimization\Optimize-CorporateWorkstation.ps1'
+}
+
+if ($List -or -not $ToolName) {
+    $tools.GetEnumerator() | ForEach-Object { [pscustomobject]@{ ToolName = $_.Key; Script = $_.Value } } | Format-Table -AutoSize
+    return
+}
+
+$scriptPath = Join-Path $PSScriptRoot ('.github\agents\references\' + $tools[$ToolName])
+$logPath = Initialize-ToolkitLog -Directory (Join-Path $PSScriptRoot 'Logs') -ScriptName 'AdminToolkit'
+
+try {
+    if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
+        throw "Tool script was not found: $scriptPath"
+    }
+
+    Write-ToolkitLog -LogPath $logPath -Level 'INFO' -Message "Launching $ToolName" -ScriptName 'AdminToolkit'
+    Write-Output "Launching $ToolName"
+    & $scriptPath @Arguments
+    if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) {
+        throw "Tool $ToolName returned exit code $LASTEXITCODE."
+    }
+}
+catch {
+    Write-ToolkitFailure -LogPath $logPath -ErrorRecord $_ -Message "Toolkit launch failed for $ToolName." -ScriptName 'AdminToolkit'
+}

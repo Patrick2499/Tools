@@ -1,0 +1,34 @@
+{
+  "SchemaVersion": 1,
+  "CatalogVersion": "1.0.0",
+  "Applications": [
+    {
+      "Id": "7zip.7zip",
+      "Name": "7-Zip",
+      "Category": "Utilities",
+      "Approved": true,
+      "Notes": "Archive and extraction utility"
+    },
+    {
+      "Id": "Notepad++.Notepad++",
+      "Name": "Notepad++",
+      "Category": "Utilities",
+      "Approved": true,
+      "Notes": "Text and configuration editor"
+    },
+    {
+      "Id": "VideoLAN.VLC",
+      "Name": "VLC media player",
+      "Category": "Media",
+      "Approved": true,
+      "Notes": "Media playback utility"
+    },
+    {
+      "Id": "Microsoft.VisualStudioCode",
+      "Name": "Visual Studio Code",
+      "Category": "Development",
+      "Approved": false,
+      "Notes": "Requires approval for developer workstations"
+    }
+  ]
+}
