@@ -69,6 +69,8 @@ Each support tool has its own folder under [.github/agents/references/Support-To
 | [Get-CertificateDiagnostics.ps1](.github/agents/references/Support-Tools/Certificate-Diagnostics/Get-CertificateDiagnostics.ps1) | Finds expired or soon-to-expire machine certificates. | `-ExpiringWithinDays 60` |
 | [Test-NetworkPorts.ps1](.github/agents/references/Support-Tools/Port-Connectivity/Test-NetworkPorts.ps1) | Tests common TCP ports for DNS, AD, WinRM, SMB, and SQL. | `-ComputerName DC1, SQL1 -Port 53,445,5985,1433` |
 | [New-WindowsSupportBundle.ps1](.github/agents/references/Support-Tools/Support-Bundle/New-WindowsSupportBundle.ps1) | Packages system, service, device, event, and network reports. | `-OutputPath '\\FileServer\SupportBundles\PC1'` |
+| [Review-WindowsEventNoise.ps1](.github/agents/references/Support-Tools/Event-Logs/Review-WindowsEventNoise.ps1) | Read-only review of recurring System and Application warnings/errors with a conservative follow-up plan. | `-Days 14 -MinimumOccurrences 5` |
+| [Clean-VM.ps1](.github/agents/references/Support-Tools/VMware-Cleanup/Clean-VM.ps1) | Reviews cataloged VMware guest issues and optionally applies backed-up, catalog-approved diagnostic registry settings. | `-Days 14` or explicit `-Apply -IssueId ... -Confirm` |
 
 ## SQL and reporting direction
 
@@ -90,6 +92,7 @@ Use [Start-AdminToolkit.ps1](Start-AdminToolkit.ps1) to list and launch reviewed
 ```
 
 The application catalog is [ApplicationCatalog.json](config/ApplicationCatalog.json). Corporate optimization profiles are [OptimizationProfiles.json](config/OptimizationProfiles.json). Review configuration changes in version control before applying them to workstations.
+The VMware event/remediation allow-list is [VMwareCleanupCatalog.json](config/VMwareCleanupCatalog.json); only its Microsoft-referenced entries can be reported or applied.
 
 ## Standard Windows 11 build
 

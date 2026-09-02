@@ -1,0 +1,39 @@
+{
+  "SchemaVersion": 1,
+  "CatalogVersion": "1.0.0",
+  "Description": "Conservative, local VMware test-VM event signatures. Registry actions are diagnostic configuration, not generic event suppression.",
+  "Issues": [
+    {
+      "Id": "VMWARE-DISPLAY-4101",
+      "Description": "Display driver timeout detection and recovery (TDR) event observed in a VMware guest.",
+      "LogName": "System",
+      "ProviderName": "Display",
+      "EventId": 4101,
+      "Levels": [2, 3],
+      "Reference": "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/timeout-detection-and-recovery",
+      "ReferenceTitle": "Microsoft Learn: Timeout Detection and Recovery",
+      "Solution": "Microsoft documents TdrDelay as a TDR registry value. This cataloged value is an approved diagnostic change for a test VM only; it is not a claim that increasing the timeout fixes the underlying display or VMware Tools problem.",
+      "RegistryChanges": [
+        {
+          "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "ValueName": "TdrDelay",
+          "ValueType": "DWord",
+          "Value": 10,
+          "ApprovedForApply": true
+        }
+      ]
+    },
+    {
+      "Id": "VMWARE-STORPORT-129",
+      "Description": "Storport request timeout observed in a VMware guest.",
+      "LogName": "System",
+      "ProviderName": "storport",
+      "EventId": 129,
+      "Levels": [2, 3],
+      "Reference": "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/troubleshooting-event-id-129",
+      "ReferenceTitle": "Microsoft Learn: Troubleshooting Event ID 129",
+      "Solution": "Investigate storage latency, VMware virtual-disk/controller configuration, and guest integration components. Microsoft does not prescribe a registry edit for this signature.",
+      "RegistryChanges": []
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 [CmdletBinding()]
 param(
     [Parameter()]
-    [ValidateSet('NetworkDiagnostics', 'ActiveDirectoryHealth', 'SecureChannel', 'DnsDiagnostics', 'WindowsUpdates', 'ServiceHealth', 'LocalAdminAudit', 'CertificateDiagnostics', 'PortConnectivity', 'SupportBundle', 'ApplicationMaintenance', 'WorkstationOptimization', 'StandardBuildApplications', 'Windows11StandardWim')]
+    [ValidateSet('NetworkDiagnostics', 'ActiveDirectoryHealth', 'SecureChannel', 'DnsDiagnostics', 'WindowsUpdates', 'ServiceHealth', 'LocalAdminAudit', 'CertificateDiagnostics', 'PortConnectivity', 'SupportBundle', 'EventNoiseReview', 'Clean-VM', 'VMwareCleanup', 'ApplicationMaintenance', 'WorkstationOptimization', 'StandardBuildApplications', 'Windows11StandardWim')]
     [string] $ToolName,
 
     [Parameter()]
@@ -29,6 +29,9 @@ $tools = [ordered]@{
     CertificateDiagnostics = 'Support-Tools\Certificate-Diagnostics\Get-CertificateDiagnostics.ps1'
     PortConnectivity = 'Support-Tools\Port-Connectivity\Test-NetworkPorts.ps1'
     SupportBundle = 'Support-Tools\Support-Bundle\New-WindowsSupportBundle.ps1'
+    EventNoiseReview = 'Support-Tools\Event-Logs\Review-WindowsEventNoise.ps1'
+    'Clean-VM' = 'Support-Tools\VMware-Cleanup\Clean-VM.ps1'
+    VMwareCleanup = 'Support-Tools\VMware-Cleanup\Clean-VM.ps1'
     ApplicationMaintenance = 'Support-Tools\Application-Maintenance\Manage-WindowsApplications.ps1'
     WorkstationOptimization = 'Support-Tools\Corporate-Workstation-Optimization\Optimize-CorporateWorkstation.ps1'
     StandardBuildApplications = 'Deployment\Install-StandardBuildApplications.ps1'
