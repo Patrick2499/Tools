@@ -12,7 +12,7 @@ $ErrorActionPreference = 'Stop'
 $logPath = Initialize-ToolkitLog -Directory $OutputPath -ScriptName 'SupportBundle'
 
 try {
-  $stamp  = Get-Date -Format yyyyMMdd-HHmmss
+  $stamp = Get-Date -Format yyyyMMdd-HHmmss
   $bundle = Join-Path $OutputPath "SupportBundle-$env:COMPUTERNAME-$stamp"
   New-Item -Path $bundle -ItemType Directory -Force -ErrorAction Stop | Out-Null
   Get-ComputerInfo -ErrorAction Stop | Out-File -FilePath (Join-Path $bundle 'ComputerInfo.txt')
