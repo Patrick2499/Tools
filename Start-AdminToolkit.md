@@ -54,4 +54,5 @@ The canonical tool name is `Clean-VM`; `VMwareCleanup` remains an alias:
 
 - The launcher uses repository-relative paths and requires the repository layout to remain intact.
 - Child scripts perform administrator elevation when required.
+- Each launched tool writes a completion event (ID 2499) to the Windows Application log using the `AdminToolkit` source. If the source is not registered, run the launcher elevated once to create it. The account running the launcher must also have permission to write to the Application log.
 - This is a local reviewed launcher, not a replacement for change control or testing in the `BCS.local` lab.

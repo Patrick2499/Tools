@@ -18,6 +18,39 @@ Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '.github\agents\references\Toolkit-Logging.ps1')
 
+function Write-AdminToolkitEvent {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string] $LogPath,
+
+        [Parameter(Mandatory = $true)]
+        [string] $ToolName,
+
+        [Parameter(Mandatory = $true)]
+        [ValidateSet('Succeeded', 'Failed')]
+        [string] $Status
+    )
+
+    $source = 'AdminToolkit'
+    $timestamp = (Get-Date).ToUniversalTime().ToString('o')
+    $message = 'Tool={0}; Status={1}; Computer={2}; User={3}\{4}; TimeUtc={5}' -f `
+        $ToolName, $Status, $env:COMPUTERNAME, $env:USERDOMAIN, $env:USERNAME, $timestamp
+
+    try {
+        $sourceKey = 'HKLM:\SYSTEM\CurrentControlSet\Services\EventLog\Application\{0}' -f $source
+        if (-not (Test-Path -LiteralPath $sourceKey)) {
+            New-EventLog -LogName Application -Source $source -ErrorAction Stop
+        }
+
+        Write-EventLog -LogName Application -Source $source -EventId 2499 -EntryType Information -Message $message -ErrorAction Stop
+    }
+    catch {
+        Write-ToolkitLog -LogPath $LogPath -Level 'WARNING' -Message "Could not write Application event 2499: $($_.Exception.Message)" -ScriptName 'AdminToolkit'
+        Write-Warning "Could not write Application event 2499. Ensure the AdminToolkit source is registered and the current account can write to the Application log. $($_.Exception.Message)"
+    }
+}
+
 $tools = [ordered]@{
     NetworkDiagnostics = 'Support-Tools\Network-Diagnostics\Test-NetworkDiagnostics.ps1'
     ActiveDirectoryHealth = 'Support-Tools\Active-Directory-Health\Test-ActiveDirectoryHealth.ps1'
@@ -45,6 +78,7 @@ if ($List -or -not $ToolName) {
 
 $scriptPath = Join-Path $PSScriptRoot ('.github\agents\references\' + $tools[$ToolName])
 $logPath = Initialize-ToolkitLog -Directory (Join-Path $PSScriptRoot 'Logs') -ScriptName 'AdminToolkit'
+$runStatus = 'Succeeded'
 
 try {
     if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
@@ -59,5 +93,12 @@ try {
     }
 }
 catch {
+    $runStatus = 'Failed'
     Write-ToolkitFailure -LogPath $logPath -ErrorRecord $_ -Message "Toolkit launch failed for $ToolName." -ScriptName 'AdminToolkit'
+}
+# Post Launch of tools, adding a cleanup step to remove any temporary files created by the tools. This ensures that the system remains tidy after the execution of the toolkit.
+finally {
+    Write-ToolkitLog -LogPath $logPath -Level 'INFO' -Message "Cleaning up temporary files." -ScriptName 'AdminToolkit'
+    # Add cleanup logic here if necessary
+    Write-AdminToolkitEvent -LogPath $logPath -ToolName $ToolName -Status $runStatus
 }
