@@ -1,0 +1,28 @@
+WINDOWS ADMIN TOOLKIT  |  USB QUICK START
+
+1. Extract the entire ZIP to a folder on your USB drive. Keep .github and
+   config alongside the launcher. Do not run from inside the ZIP.
+2. On Windows with Windows PowerShell 5.1 and a desktop, double-click
+   Start-USB.cmd. For administrative work, right-click it and choose
+   Run as administrator. Only elevate a trusted, reviewed copy.
+3. Search by name or category, select a tool and read its Tool guide.
+   Check domain names and paths. Several defaults target the BCS.local lab.
+   Switching tools discards entries. Reset clears the current form.
+4. Fill required fields (*). Use Browse or enter a full local or UNC path.
+   Blank optional fields use script defaults. Credential boxes request
+   a secure prompt at launch. Some tools also prompt independently.
+   Never enter passwords in text fields or argument lists.
+5. Review and run shows explicit options. Check the defaults on the form.
+   This executes the real script. Some tools install software, change
+   domains, overwrite files or restart Windows. Back up first.
+   Follow prompts in the console and press Enter when done.
+
+The launcher requests RemoteSigned for this process only. Organization
+policy still applies. If blocked, use your approved signing/distribution
+process. No extra GUI modules are needed. Individual tools may require
+RSAT, network access, WinGet or separately supplied installation media.
+The bundled standard build expects an Office deployment source.
+Reports and logs may contain sensitive data. Share the clean ZIP only.
+
+README.md covers the underlying toolkit. Start-AdminToolkit.ps1 is the
+original command-line launcher. The GUI calls tool scripts directly.
